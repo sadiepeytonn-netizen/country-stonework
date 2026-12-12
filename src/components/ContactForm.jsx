@@ -2,11 +2,9 @@ import { useState } from 'react'
 import { services } from '../data/services.js'
 import { business } from '../data/business.js'
 import { Icon } from './ui.jsx'
+import { sendLead } from '../lib/sendLead.js'
 
-// Sends to George's inbox through FormSubmit (no server needed). The very first
-// submission sends a one-time "activate this form" email to business.formEmail;
-// click it once and every lead after that arrives.
-const ENDPOINT = `https://formsubmit.co/ajax/${business.formEmail}`
+// Sends to George's inbox through the ReviewSend lead service (no activation needed).
 
 export default function ContactForm({ compact = false, source = 'Contact page', defaultService = '' }) {
   const [status, setStatus] = useState('idle')
@@ -19,19 +17,8 @@ export default function ContactForm({ compact = false, source = 'Contact page', 
     if (data._honey) return
     setStatus('sending'); setError('')
     try {
-      const res = await fetch(ENDPOINT, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          ...data,
-          _subject: `New masonry request from ${data.name || 'website'} (${source})`,
-          _template: 'table',
-          _captcha: 'false',
-          'Lead source': source,
-        }),
-      })
-      const json = await res.json().catch(() => ({}))
-      if (!res.ok || json.success === 'false') throw new Error(json.message || 'Send failed')
+      delete data._honey
+      await sendLead('country-stonework', data, { subject: 'New masonry request', source })
       setStatus('sent'); form.reset()
       try { sessionStorage.setItem('csw_lead', '1') } catch {}
     } catch (err) {
