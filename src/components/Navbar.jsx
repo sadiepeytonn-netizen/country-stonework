@@ -72,6 +72,7 @@ export default function Navbar() {
             <li><NavLink to="/historic-stone-homes">Historic Homes</NavLink></li>
             <li><NavLink to="/about">About</NavLink></li>
             <li><NavLink to="/reviews">Reviews</NavLink></li>
+            <li><NavLink to="/gallery">Gallery</NavLink></li>
             <li className="has-dd" {...ddProps('areas')}>
               <NavLink to="/service-areas" aria-haspopup="true" aria-expanded={dd === 'areas'}>
                 Areas <Icon name="chevron" className="dd-chev" />
@@ -117,6 +118,7 @@ export default function Navbar() {
             <Link to="/historic-stone-homes">Historic Stone Homes</Link>
             <Link to="/about">About George</Link>
             <Link to="/reviews">Reviews</Link>
+            <Link to="/gallery">Gallery</Link>
             <button className="mobile-menu__acc" aria-expanded={mobileSub === 'a'} onClick={() => setMobileSub(v => v === 'a' ? null : 'a')}>
               Service Areas <Icon name="chevron" className={mobileSub === 'a' ? 'rot' : ''} />
             </button>

@@ -417,3 +417,38 @@ a.contact-tile:hover { border-color: var(--accent); }
 .exit__alt { display: flex; gap: 10px; margin-top: 12px; }
 .exit__alt a { flex: 1; display: flex; gap: 8px; align-items: center; justify-content: center; padding: 10px; border: 1.5px solid var(--line); border-radius: 6px; color: var(--char); text-decoration: none; font-weight: 600; }
 .exit__alt a:hover { border-color: var(--char); }
+
+/* ---------- gallery ---------- */
+.ba { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.ba__fig { position: relative; margin: 0; border-radius: 12px; overflow: hidden; box-shadow: var(--shadow); background: var(--stone); }
+.ba__fig img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.ba__label { position: absolute; top: 16px; left: 16px; z-index: 1; background: var(--char); color: #fff; font-family: var(--head); font-weight: 600; font-size: 1.25rem; padding: 6px 16px; border-radius: 6px; letter-spacing: .02em; box-shadow: 0 6px 16px -6px rgba(0,0,0,.5); }
+.ba__label--after { background: var(--accent); }
+.ba__more { margin-top: 18px; }
+@media (max-width: 640px) { .ba { gap: 10px; } .ba__label { font-size: 1rem; padding: 4px 10px; top: 10px; left: 10px; } }
+
+.gfilter { display: flex; flex-wrap: wrap; gap: 8px; margin: -16px 0 28px; }
+.gfilter button { font: inherit; font-weight: 600; font-size: .9rem; padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; color: var(--char); cursor: pointer; transition: all .15s; }
+.gfilter button:hover { border-color: var(--char); }
+.gfilter button.is-on { background: var(--char); border-color: var(--char); color: #fff; }
+
+.ggrid { columns: 3 300px; column-gap: 18px; }
+.gitem { break-inside: avoid; margin-bottom: 18px; }
+.gitem__btn { position: relative; display: block; width: 100%; padding: 0; border: 0; background: var(--stone); border-radius: 10px; overflow: hidden; cursor: zoom-in; }
+.gitem__btn img { width: 100%; height: auto; transition: transform .6s ease; }
+.gitem__btn:hover img { transform: scale(1.04); }
+.gitem__cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 14px; background: linear-gradient(transparent, rgba(22,20,17,.85)); color: #fff; text-align: left; display: flex; flex-direction: column; }
+.gitem__cap strong { font-family: var(--head); font-size: 1.1rem; font-weight: 600; }
+.gitem__cap small { color: #e6b493; font-size: .78rem; text-transform: uppercase; letter-spacing: .14em; font-weight: 600; }
+
+.lightbox { position: fixed; inset: 0; z-index: 400; background: rgba(16,14,12,.94); display: grid; grid-template-columns: 64px 1fr 64px; align-items: center; padding: 24px 8px; }
+.lightbox figure { grid-column: 2; margin: 0; display: flex; flex-direction: column; align-items: center; gap: 12px; max-height: calc(100vh - 48px); }
+.lightbox img { max-width: 100%; max-height: calc(100vh - 120px); width: auto; height: auto; object-fit: contain; border-radius: 6px; }
+.lightbox figcaption { color: #fff; display: flex; gap: 18px; align-items: center; flex-wrap: wrap; justify-content: center; }
+.lightbox figcaption strong { font-family: var(--head); font-size: 1.2rem; font-weight: 600; }
+.lightbox figcaption a { color: #e6b493; text-decoration: none; display: inline-flex; gap: 6px; align-items: center; font-weight: 600; }
+.lightbox__close { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: rgba(255,255,255,.12); color: #fff; cursor: pointer; display: grid; place-items: center; }
+.lightbox__nav { width: 48px; height: 48px; border-radius: 50%; border: 0; background: rgba(255,255,255,.12); color: #fff; cursor: pointer; display: grid; place-items: center; justify-self: center; }
+.lightbox__nav--prev { grid-column: 1; grid-row: 1; transform: scaleX(-1); }
+.lightbox__close:hover, .lightbox__nav:hover { background: var(--accent); }
+@media (max-width: 640px) { .lightbox { grid-template-columns: 1fr; } .lightbox__nav { position: absolute; bottom: 18px; } .lightbox__nav--prev { left: 24px; } .lightbox__nav:not(.lightbox__nav--prev) { right: 24px; } .lightbox figure { grid-column: 1; } }

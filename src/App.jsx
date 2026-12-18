@@ -11,6 +11,7 @@ import ServiceDetail from './pages/ServiceDetail.jsx'
 import HistoricHomes from './pages/HistoricHomes.jsx'
 import About from './pages/About.jsx'
 import ReviewsPage from './pages/ReviewsPage.jsx'
+import Gallery from './pages/Gallery.jsx'
 import ServiceAreas from './pages/ServiceAreas.jsx'
 import AreaDetail from './pages/AreaDetail.jsx'
 import FaqPage from './pages/FaqPage.jsx'
@@ -38,6 +39,7 @@ export default function App() {
           <Route path="/historic-stone-homes" element={<HistoricHomes />} />
           <Route path="/about" element={<About />} />
           <Route path="/reviews" element={<ReviewsPage />} />
+          <Route path="/gallery" element={<Gallery />} />
           <Route path="/service-areas" element={<ServiceAreas />} />
           <Route path="/service-areas/:slug" element={<AreaDetail />} />
           <Route path="/faq" element={<FaqPage />} />

@@ -2,6 +2,7 @@ import { SITE_URL, business, areas, areaBySlug, areaFaqs } from '../data/busines
 import { services, serviceBySlug } from '../data/services.js'
 import { reviews } from '../data/reviews.js'
 import { generalFaqs, guide } from '../data/content.js'
+import { gallery, beforeAfter } from '../data/gallery.js'
 
 const BIZ_ID = `${SITE_URL}/#business`
 const SITE_ID = `${SITE_URL}/#website`
@@ -10,7 +11,7 @@ const OG_IMAGE = `${SITE_URL}/og-country-stonework.png`
 const PHONE_E164 = '+1-267-246-3840'
 
 export const staticRoutes = [
-  '/', '/services', '/historic-stone-homes', '/about', '/reviews', '/service-areas', '/faq', '/contact',
+  '/', '/services', '/historic-stone-homes', '/about', '/reviews', '/gallery', '/service-areas', '/faq', '/contact',
   ...services.map(s => `/services/${s.slug}`),
   ...areas.map(a => `/service-areas/${a.slug}`),
 ]
@@ -151,6 +152,17 @@ export function getMeta(path) {
         '@type': ['HomeAndConstructionBusiness', 'GeneralContractor'], '@id': BIZ_ID, name: business.name,
         aggregateRating: ratingNode(), review: reviewNodes(reviews.slice(0, 12)),
       }, breadcrumbs([['Home', '/'], ['Reviews', p]]))
+      break
+    case '/gallery':
+      title = 'Project Gallery: Stonework, Patios & Restoration' + brand
+      description = 'Photos of real Country Stonework projects in Bucks County: a before-and-after stone wall rebuild, flagstone patios, a stone arch bridge, chimneys, walkways and repointing.'
+      schema = graph(webPage(p, title, description, 'CollectionPage'), {
+        '@type': 'ImageGallery', name: 'Country Stonework project gallery', url: SITE_URL + p, about: { '@id': BIZ_ID },
+        image: [beforeAfter.before, beforeAfter.after, ...gallery].map(g => ({
+          '@type': 'ImageObject', contentUrl: `${SITE_URL}/images/gallery/${g.src}.webp`, caption: g.alt, width: g.w, height: g.h,
+          creator: { '@id': BIZ_ID }, copyrightHolder: { '@id': BIZ_ID },
+        })),
+      }, breadcrumbs([['Home', '/'], ['Gallery', p]]))
       break
     case '/service-areas':
       title = 'Service Areas: Bucks & Montgomery PA, Hunterdon & Mercer NJ' + brand

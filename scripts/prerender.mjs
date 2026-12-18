@@ -76,6 +76,7 @@ ${areas.map(x => `- [${x.name}, ${x.stateName}](${SITE_URL}/service-areas/${x.sl
 ## Key pages
 - [Caring for a historic stone house](${SITE_URL}/historic-stone-homes): homeowner guide to lime mortar, warning signs and proper repairs
 - [About George Newett](${SITE_URL}/about)
+- [Project gallery](${SITE_URL}/gallery): photos of real projects, including a before-and-after stone wall rebuild
 - [Reviews](${SITE_URL}/reviews)
 - [FAQ](${SITE_URL}/faq)
 - [Contact / request an estimate](${SITE_URL}/contact)

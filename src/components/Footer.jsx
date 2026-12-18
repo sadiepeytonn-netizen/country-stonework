@@ -25,6 +25,7 @@ export default function Footer() {
             <li><Link to="/about">About George</Link></li>
             <li><Link to="/historic-stone-homes">Historic Stone Home Guide</Link></li>
             <li><Link to="/reviews">Reviews</Link></li>
+            <li><Link to="/gallery">Project Gallery</Link></li>
             <li><Link to="/faq">FAQ</Link></li>
             <li><Link to="/contact">Contact</Link></li>
           </ul>
